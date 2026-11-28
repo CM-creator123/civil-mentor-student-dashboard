@@ -1,0 +1,19 @@
+# WordPress local development
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Secrets and local environment
+.env
+.env.*
+*.sql
+*.sql.gz
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+vendor/
+node_modules/
+.phpunit.cache/
