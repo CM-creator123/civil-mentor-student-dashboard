@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Civil Mentor Student Dashboard
  * Description: An independent student dashboard foundation with course enrolment, learning resources and study targets.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Civil Mentor contributors
@@ -12,7 +12,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CM_SD_VERSION', '0.1.0' );
+define( 'CM_SD_VERSION', '0.1.1' );
 define( 'CM_SD_FILE', __FILE__ );
 define( 'CM_SD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CM_SD_URL', plugin_dir_url( __FILE__ ) );
@@ -46,3 +46,58 @@ function cm_sd_register_assets() {
 
 add_shortcode( 'cm_student_login', array( 'CM_SD_Shortcodes', 'login' ) );
 add_shortcode( 'cm_student_dashboard', array( 'CM_SD_Shortcodes', 'dashboard' ) );
+
+
+/**
+ * Keep student accounts out of the WordPress administration area.
+ *
+ * Students use the front-end dashboard. Mentors retain their current
+ * course-management access in this development version.
+ */
+function cm_sd_restrict_student_admin_access() {
+	if ( ! is_user_logged_in() || wp_doing_ajax() ) {
+		return;
+	}
+
+	$user = wp_get_current_user();
+	if ( in_array( 'cm_student', (array) $user->roles, true ) ) {
+		wp_safe_redirect( home_url( '/dashboard/' ) );
+		exit;
+	}
+}
+add_action( 'admin_init', 'cm_sd_restrict_student_admin_access' );
+
+/**
+ * Always send students to the front-end dashboard after logging in.
+ *
+ * @param string           $redirect_to           Default redirect destination.
+ * @param string           $requested_redirect_to Requested redirect destination.
+ * @param WP_User|WP_Error $user                  Authenticated user or error.
+ * @return string
+ */
+function cm_sd_student_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
+	if ( $user instanceof WP_User && in_array( 'cm_student', (array) $user->roles, true ) ) {
+		return home_url( '/dashboard/' );
+	}
+
+	return $redirect_to;
+}
+add_filter( 'login_redirect', 'cm_sd_student_login_redirect', 10, 3 );
+
+/**
+ * Hide the WordPress admin toolbar from student accounts.
+ *
+ * @param bool $show Whether the toolbar should be shown.
+ * @return bool
+ */
+function cm_sd_hide_student_admin_bar( $show ) {
+	if ( is_user_logged_in() ) {
+		$user = wp_get_current_user();
+		if ( in_array( 'cm_student', (array) $user->roles, true ) ) {
+			return false;
+		}
+	}
+
+	return $show;
+}
+add_filter( 'show_admin_bar', 'cm_sd_hide_student_admin_bar' );
