@@ -8,6 +8,10 @@ All notable changes to this project will be documented here.
 - Hide the WordPress admin toolbar for student accounts.
 - Keep mentor course-management access unchanged.
 
+## 0.1.2 - 2026-11-29
+- Remove the incomplete student admin/login redirect hooks that caused redirect loops on some installations.
+- Retain hiding the WordPress admin toolbar for student accounts.
+
 ## Unreleased
 - Establish the public repository structure and project policies.
 - Add the initial plugin foundation with student and mentor roles.
