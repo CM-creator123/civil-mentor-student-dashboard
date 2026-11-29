@@ -22,6 +22,8 @@ An independent WordPress plugin foundation for student learning dashboards, cour
 - The student dashboard displays only published courses in which the current user is enrolled.
 - Learning resources can be associated with a course and are displayed for students enrolled in that course.
 - Students can create personal study targets.
+- Student accounts are redirected to the front-end dashboard after login and blocked from the WordPress administration area.
+- The WordPress admin toolbar is hidden for student accounts. Mentor course-management access remains unchanged in this development version.
 - Shortcodes: `[cm_student_login]` and `[cm_student_dashboard]`.
 
 ## Requirements
