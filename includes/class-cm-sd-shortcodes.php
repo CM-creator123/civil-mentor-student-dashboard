@@ -49,8 +49,8 @@ class CM_SD_Shortcodes {
 		wp_enqueue_style( 'cm-sd-dashboard' );
 		wp_enqueue_script( 'cm-sd-dashboard' );
 		$user = wp_get_current_user();
-		$is_student = in_array( 'cm_student', (array) $user->roles, true );
-		$is_mentor = in_array( 'cm_mentor', (array) $user->roles, true );
+		$is_student = in_array( 'student', (array) $user->roles, true );
+		$is_mentor = in_array( 'mentor', (array) $user->roles, true );
 		$courses = array();
 		$resources = array();
 
