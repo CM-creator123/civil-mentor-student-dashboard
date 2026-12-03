@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Civil Mentor Student Dashboard
  * Description: An independent student dashboard foundation with course enrolment, learning resources and study targets.
- * Version: 0.1.3
+ * Version: 0.1.4
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Civil Mentor contributors
@@ -12,7 +12,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CM_SD_VERSION', '0.1.3' );
+define( 'CM_SD_VERSION', '0.1.4' );
 define( 'CM_SD_FILE', __FILE__ );
 define( 'CM_SD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CM_SD_URL', plugin_dir_url( __FILE__ ) );
@@ -57,7 +57,7 @@ add_shortcode( 'cm_student_dashboard', array( 'CM_SD_Shortcodes', 'dashboard' ) 
 function cm_sd_hide_student_admin_bar( $show ) {
 	if ( is_user_logged_in() ) {
 		$user = wp_get_current_user();
-		if ( in_array( 'cm_student', (array) $user->roles, true ) ) {
+		if ( in_array( 'student', (array) $user->roles, true ) ) {
 			return false;
 		}
 	}
@@ -79,7 +79,7 @@ function cm_sd_redirect_students_from_admin() {
 	}
 
 	$user = wp_get_current_user();
-	if ( ! in_array( 'cm_student', (array) $user->roles, true ) ) {
+	if ( ! in_array( 'student', (array) $user->roles, true ) ) {
 		return;
 	}
 
