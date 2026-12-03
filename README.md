@@ -2,7 +2,7 @@
 
 An independent WordPress plugin foundation for student learning dashboards, course access and study accountability.
 
-**Project status:** Early development (0.1.3). Not production-ready.
+**Project status:** Early development (0.1.4). Not production-ready.
 
 ## Project goals
 
@@ -15,7 +15,7 @@ An independent WordPress plugin foundation for student learning dashboards, cour
 
 ## Current foundation
 
-- Custom WordPress roles: Student and Mentor.
+- Custom WordPress roles: `student` and `mentor` (without a plugin prefix). Existing users assigned the earlier `cm_student` and `cm_mentor` roles are migrated automatically on update.
 - Private custom post types for courses and learning resources.
 - Mentor editing capabilities are intended to limit mentors to their own authored content.
 - Administrators can enrol students in courses using the course editor.
