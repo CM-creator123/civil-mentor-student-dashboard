@@ -10,6 +10,12 @@ wp-content/upgrade/
 *.sql
 *.sql.gz
 *.log
+*.bak
+*.backup
+*.zip
+*.tar
+*.tar.gz
+*.7z
 .DS_Store
 Thumbs.db
 .idea/
