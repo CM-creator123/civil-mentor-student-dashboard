@@ -1,78 +1,59 @@
-# Civil Mentor Student Dashboard
+# Learning Dashboard Suite
 
-An independent WordPress plugin foundation for student learning dashboards, course access and study accountability.
+A generic, open-source WordPress plugin foundation for course access, student dashboards, learning resources and personal study targets.
 
-**Project status:** Early development (0.1.4). Not production-ready.
+**Status:** Early development. This is not a complete or production-ready learning management system.
 
-## Project goals
+## Current implemented foundation
 
-- Provide a student-facing dashboard inside WordPress.
-- Keep course and learning-resource post types private by default.
-- Show students only courses for which an administrator has enrolled them.
-- Let students create personal study targets.
-- Support administrator-managed courses and mentor-authored course content.
-- Grow through documented, tested and community-reviewed releases.
+- Private course and learning-resource content types.
+- Student and mentor WordPress roles.
+- Administrator-managed course enrolment.
+- Student dashboard showing published courses assigned to the signed-in student.
+- Course-linked learning resources.
+- Student-owned study targets.
+- Front-end login shortcode and dashboard shortcode.
+- Student admin-toolbar suppression and redirect from the WordPress administration area.
 
-## Current foundation
+## Shortcodes
 
-- Custom WordPress roles: `student` and `mentor` (without a plugin prefix). Existing users assigned the earlier `cm_student` and `cm_mentor` roles are migrated automatically on update.
-- Private custom post types for courses and learning resources.
-- Mentor editing capabilities are intended to limit mentors to their own authored content.
-- Administrators can enrol students in courses using the course editor.
-- The student dashboard displays only published courses in which the current user is enrolled.
-- Learning resources can be associated with a course and are displayed for students enrolled in that course.
-- Students can create personal study targets.
-- Student accounts are redirected from the WordPress administration area to `/dashboard/`; the login form also directs students to the front-end dashboard.
-- The WordPress admin toolbar is hidden for student accounts. Mentor course-management access remains unchanged in this development version.
-- Shortcodes: `[cm_student_login]` and `[cm_student_dashboard]`.
+- `[lds_login]` — front-end WordPress login form.
+- `[lds_dashboard]` — student/mentor dashboard foundation.
+
+Create pages for the login and dashboard shortcodes. The student redirect currently expects the dashboard at `/dashboard/`; adjust the plugin setting/code if your site uses a different route.
 
 ## Requirements
 
-- WordPress 6.2 or later
-- PHP 7.4 or later
+- WordPress 6.2+
+- PHP 7.4+
 
-These are initial project targets. Compatibility must be tested across supported WordPress and PHP versions before a stable release.
+Compatibility has not yet been validated across all supported versions.
 
-## Development installation
+## Install for development
 
-1. Download or clone this repository.
-2. Place the plugin folder in `wp-content/plugins/civil-mentor-student-dashboard/`.
-3. Activate **Civil Mentor Student Dashboard** in WordPress Admin → Plugins.
-4. Create a page called **Student Login** and add `[cm_student_login]`.
-5. Create a page called **Student Dashboard** and add `[cm_student_dashboard]`.
-6. In WordPress Admin, create test users and assign the Student or Mentor role.
-7. Create courses under **Student Courses**. An administrator can enrol students by entering their WordPress user IDs in the enrolment box on the course editor.
-8. Create learning resources and associate each resource with a course.
+1. Use a local or staging WordPress site with dummy accounts and content.
+2. Copy the plugin folder into `wp-content/plugins/learning-dashboard-suite/`.
+3. Activate **Learning Dashboard Suite**.
+4. Add `[lds_login]` to a login page and `[lds_dashboard]` to a dashboard page.
+5. Create test student and mentor accounts.
+6. Create courses and enrol test students using the course editor.
+7. Create learning resources and associate them with courses.
 
-Use a separate local or staging WordPress installation with dummy accounts and data. Do not install an early development build on a production site.
+Do not install this early development build on a production site.
 
-## Important limitations
+## Not yet implemented
 
-This is an early foundation, not a complete learning management system. It does not yet include:
+This repository currently does **not** provide a complete course curriculum/lesson classroom, lesson completion tracking, protected media delivery, mentor-to-student assignment workflows, mentor dashboard analytics, mentor-side assigned-course curriculum editing, registration approval, messaging/chat, tests/test series, payments, or a full automated test suite/security audit.
 
-- Payment gateway integration or automatic purchase-to-enrolment synchronisation.
-- Mentor-to-student assignment or mentor access to assigned students' targets.
-- Test series, scoring or analytics.
-- Student registration approval workflows.
-- Messaging or mentor-student chat.
-- A complete automated test suite or a security audit.
+These features may exist in separate private development work, but they have not been integrated and verified in this public repository. They are not advertised as implemented here.
 
-Direct links to uploaded media files may have different access controls from private course pages. Do not upload confidential course files until protected file delivery has been implemented and tested.
+## Privacy and security
 
-Do not represent planned features as available until they are implemented and tested.
+- Do not commit personal data, student records, production databases, backups, credentials, API keys, private configuration, or proprietary course content.
+- Use dummy accounts and sample content during development.
+- Review `SECURITY.md` before reporting a vulnerability.
+- Uploaded media may not inherit the access restrictions of private course pages. Do not upload confidential files until protected file delivery has been implemented and tested.
 
-## Security and privacy
+## Contributing and license
 
-- Never commit `wp-config.php`, database exports, credentials, API keys, student records, production backups or private website code.
-- Use HTTPS and keep WordPress, PHP and plugins updated.
-- Restrict access to the development site.
-- Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
-- Test course access with separate student accounts before any production use.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-This project is licensed under the GNU General Public License v2.0 or later. See [LICENSE](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under GPL-2.0-or-later; see [LICENSE](LICENSE).
