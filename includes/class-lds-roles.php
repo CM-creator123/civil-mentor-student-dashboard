@@ -59,50 +59,10 @@ class LDS_Roles {
 			}
 		}
 
-		self::migrate_legacy_roles();
-	}
-
-	/**
-	 * Move users from the old prefixed role slugs to the simpler role slugs.
-	 * Existing user roles are preserved; only the legacy role is replaced.
-	 */
-	private static function migrate_legacy_roles() {
-		if ( get_option( 'lds_role_slug_migration_014' ) ) {
-			return;
-		}
-
-		$migrations = array(
-			'cm_student' => 'student',
-			'cm_mentor'  => 'mentor',
-		);
-
-		foreach ( $migrations as $old_role => $new_role ) {
-			$users = get_users(
-				array(
-					'role'   => $old_role,
-					'fields' => 'ID',
-					'number' => -1,
-				)
-			);
-
-			foreach ( $users as $user_id ) {
-				$user = get_userdata( $user_id );
-				if ( $user && ! in_array( $new_role, (array) $user->roles, true ) ) {
-					$user->add_role( $new_role );
-				}
-				if ( $user ) {
-					$user->remove_role( $old_role );
-				}
-			}
-		}
-
-		remove_role( 'cm_student' );
-		remove_role( 'cm_mentor' );
-		update_option( 'lds_role_slug_migration_014', 1 );
 	}
 
 	public static function ensure_roles() {
-		// Refresh plugin capabilities and migrate legacy role slugs after updates.
+		// Refresh this plugin's role capabilities after updates.
 		self::register_roles();
 	}
 }
