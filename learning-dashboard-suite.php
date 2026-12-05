@@ -44,8 +44,8 @@ function lds_register_assets() {
 	wp_register_script( 'lds-dashboard', LDS_URL . 'assets/js/dashboard.js', array(), LDS_VERSION, true );
 }
 
-add_shortcode( 'cm_student_login', array( 'LDS_Shortcodes', 'login' ) );
-add_shortcode( 'cm_student_dashboard', array( 'LDS_Shortcodes', 'dashboard' ) );
+add_shortcode( 'lds_login', array( 'LDS_Shortcodes', 'login' ) );
+add_shortcode( 'lds_dashboard', array( 'LDS_Shortcodes', 'dashboard' ) );
 
 
 /**
